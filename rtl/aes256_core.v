@@ -192,16 +192,18 @@ module aes256_core (
     reg         cvalid_comb;
     integer     j;
     always @(*) begin
+        // 变量声明必须在 always 块开始处
+        reg automatic [14:0][127:0] rk;
+        reg automatic [127:0] st;
+        
         cvalid_comb = in_valid & round_key_valid;
         if (!cvalid_comb) begin
             ctext_comb = 128'd0;
         end else begin
             // 解包 rk 总线（总线高位存放 rk[0]）
-            automatic [14:0][127:0] rk;
             for (j=0; j<15; j=j+1) begin
                 rk[j] = round_key_bus[(15-j)*128-1 -: 128];
             end
-            automatic [127:0] st;
             st = in_block ^ rk[0];
             // 前 13 轮：SubBytes+ShiftRows+MixColumns+AddRoundKey
             for (j=1; j<14; j=j+1) begin
