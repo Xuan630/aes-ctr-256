@@ -17,6 +17,7 @@ module axis_packet_router #(
     output wire                 meta_sof,
     output wire                 meta_eof,
     output wire [255:0]         meta_key,
+    output wire [127:0]         meta_iv,
     output wire [DATA_W-1:0]    m_tdata,
     output wire [KEEP_W-1:0]    m_tkeep,
     output wire                 m_tvalid,
